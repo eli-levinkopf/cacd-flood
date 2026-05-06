@@ -1,0 +1,119 @@
+# Configuration for CBM Context-Aware Decoder Training
+# Linear decoder with basin-specific parameter modulation
+# Target: ~0.80 NSE - balanced interpretability and fidelity
+
+# Data paths - relative to run_dir
+data:
+  run_dir: "./runs/teacher_lstm/train/model_epoch025/cbm"  # path to LSTM run dir + cbm subfolder; override on CLI
+  encoder_checkpoint: "concept_encoder/best_model.pt"
+  encoder_config: "concept_encoder/encoder_config.json"
+  decoder_checkpoint: "context_aware_decoder/best_model.pt"
+  train_data: "cbm_decoder_train.npz"
+  val_data: "cbm_decoder_val.npz"
+  test_data: "cbm_decoder_test.npz"
+  output_dir: "context_aware_decoder"
+  save_concept_probs: true
+  # Static attributes (sorted alphabetically to match x_s column order)
+  static_attributes:
+    - area
+    - aridity
+    - ele_mt_sav
+    - frac_snow
+    - glc_pc_s01
+    - glc_pc_s02
+    - glc_pc_s03
+    - glc_pc_s04
+    - glc_pc_s06
+    - glc_pc_s07
+    - glc_pc_s08
+    - glc_pc_s09
+    - glc_pc_s10
+    - glc_pc_s11
+    - glc_pc_s12
+    - glc_pc_s13
+    - glc_pc_s14
+    - glc_pc_s15
+    - glc_pc_s16
+    - glc_pc_s17
+    - glc_pc_s18
+    - glc_pc_s19
+    - glc_pc_s20
+    - glc_pc_s21
+    - glc_pc_s22
+    - gwt_cm_sav
+    - high_prec_dur
+    - high_prec_freq
+    - low_prec_dur
+    - low_prec_freq
+    - moisture_index
+    - p_mean
+    - pet_mean
+    - pnv_pc_s01
+    - pnv_pc_s02
+    - pnv_pc_s03
+    - pnv_pc_s04
+    - pnv_pc_s05
+    - pnv_pc_s06
+    - pnv_pc_s07
+    - pnv_pc_s08
+    - pnv_pc_s09
+    - pnv_pc_s10
+    - pnv_pc_s11
+    - pnv_pc_s12
+    - pnv_pc_s13
+    - pnv_pc_s14
+    - pnv_pc_s15
+    - seasonality
+    - sgr_dk_sav
+    - slp_dg_sav
+
+# Model architecture
+model:
+  decoder_type: "context_aware"
+  n_concepts: 6
+  n_outputs: 1  # Streamflow prediction
+  static_hidden_dim: 64  # Hidden dimension for static feature processing
+  use_weight_modulation: true  # Modulate linear weights based on basin features
+  use_bias_modulation: true  # Modulate bias based on basin features
+  dropout_rate: 0.1  # Dropout for regularization
+
+# Training parameters  
+training:
+  batch_size: 256
+  n_epochs: 50
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: "adam"
+  checkpoint_interval: 10
+  verbose: true
+
+# Learning rate scheduler
+scheduler:
+  type: "cosine"
+  T_max: 50
+  eta_min: 0.000001
+  # Step scheduler (if using type: step)
+  step_size: 20
+  gamma: 0.5
+  # Reduce on plateau (if using type: plateau)
+  factor: 0.5
+  patience: 5
+
+# Early stopping
+early_stopping:
+  enabled: true
+  patience: 15
+  min_delta: 0.0001
+  mode: "max"  # Maximize NSE
+
+# Random seed
+seed: 42
+
+# Device
+device: "cuda"
+
+# Logging
+logging:
+  level: "WARNING"
+  save_plots: true
+  save_history: true

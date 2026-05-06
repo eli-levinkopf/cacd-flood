@@ -1,0 +1,61 @@
+# Configuration for CBM Linear Decoder Training
+# Simple linear transformation: concepts -> streamflow
+# Most interpretable but lowest fidelity (~0.68 NSE)
+
+# Data paths - relative to run_dir
+data:
+  run_dir: "./runs/teacher_lstm/train/model_epoch025/cbm"  # path to LSTM run dir + cbm subfolder; override on CLI
+  encoder_checkpoint: "concept_encoder/best_model.pt"
+  encoder_config: "concept_encoder/encoder_config.json"
+  train_data: "cbm_decoder_train.npz"
+  val_data: "cbm_decoder_val.npz"
+  test_data: "cbm_decoder_test.npz"
+  output_dir: "linear_decoder"
+  save_concept_probs: true
+
+# Model architecture
+model:
+  decoder_type: "linear"
+  n_concepts: 6
+  # No additional parameters needed for linear decoder
+
+# Training parameters  
+training:
+  batch_size: 256
+  n_epochs: 50
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: "adam"
+  checkpoint_interval: 10
+  verbose: true
+
+# Learning rate scheduler
+scheduler:
+  type: "cosine"
+  T_max: 50
+  eta_min: 0.000001
+  # Step scheduler (if using type: step)
+  step_size: 20
+  gamma: 0.5
+  # Reduce on plateau (if using type: plateau)
+  factor: 0.5
+  patience: 5
+
+# Early stopping
+early_stopping:
+  enabled: true
+  patience: 15
+  min_delta: 0.0001
+  mode: "max"  # Maximize NSE
+
+# Random seed
+seed: 42
+
+# Device
+device: "cuda"
+
+# Logging
+logging:
+  level: "INFO"
+  save_plots: true
+  save_history: true

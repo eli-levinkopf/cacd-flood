@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: "Context-Aware Concept Distillation for Trustworthy Flood Prediction"
+message: "If you use this software, please cite the IJCAI 2026 paper below."
+type: software
+authors:
+  - given-names: Eli
+    family-names: Levinkopf
+    affiliation: Hebrew University of Jerusalem
+    email: eli.levinkopf@mail.huji.ac.il
+  - given-names: Efrat
+    family-names: Morin
+    affiliation: Hebrew University of Jerusalem
+  - given-names: Claudia
+    family-names: Goldman
+    affiliation: Hebrew University of Jerusalem
+repository-code: "https://github.com/elilevinkopf/cacd-flood"
+license: MIT
+version: "1.0.0"
+preferred-citation:
+  type: conference-paper
+  title: "Context-Aware Concept Distillation for Trustworthy Flood Prediction"
+  authors:
+    - given-names: Eli
+      family-names: Levinkopf
+    - given-names: Efrat
+      family-names: Morin
+    - given-names: Claudia
+      family-names: Goldman
+  conference:
+    name: "Proceedings of the 35th International Joint Conference on Artificial Intelligence (IJCAI), AI for Good Track"
+  year: 2026
