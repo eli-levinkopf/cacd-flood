@@ -38,6 +38,7 @@ logs/
 /data/
 /runs/
 /checkpoints/
+/release_assets/
 *.pt
 *.pth
 *.npz
