@@ -38,7 +38,7 @@ cacd-flood/
 │   └── utils/                       # Basin filters
 ├── scripts/                         # End-to-end pipeline (cbm_01 ... cbm_06)
 ├── configs/                         # Decoder configs (linear / mlp / context-aware)
-├── paper/                           # Camera-ready PDF + LaTeX sources
+├── paper/                           # Camera-ready PDF
 ├── tests/                           # Smoke tests
 ├── setup.py
 ├── LICENSE                          # MIT
